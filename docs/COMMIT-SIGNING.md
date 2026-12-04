@@ -1,7 +1,7 @@
 # Commit signing
 
 Commits in this repository are signed with GPG so GitHub marks them
-**Verified**. This works locally and from Claude Code cloud sessions.
+**Verified**.
 
 ## The key
 
@@ -22,25 +22,7 @@ Paste the public key at <https://github.com/settings/gpg/new>. GitHub
 verifies retroactively, so every commit already signed with it becomes
 Verified as soon as the key is registered.
 
-### 2. Make cloud sessions sign automatically
-
-Add an environment variable to the Claude Code environment:
-
-- Name: `GIT_SIGNING_KEY_B64`
-- Value: the base64 of the ASCII-armored private key, on a single line
-
-Produce that value from the private key file with:
-
-```bash
-base64 -w0 signing-key-private.asc
-```
-
-`.claude/settings.json` registers a `SessionStart` hook that runs
-`.claude/setup-signing.sh`, which imports the key from that variable and
-points git at it. With no variable set the script exits quietly and git
-behaves normally, so the repository still works for anyone else.
-
-### 3. Sign from your own machine
+### 2. Sign from your own machine
 
 ```bash
 gpg --import signing-key-private.asc
@@ -59,8 +41,7 @@ git log --format='%G? %GK %s' -5
 
 ## Notes
 
-- The private key is stored in a cloud environment variable. That is an
-  accepted trade-off for a dedicated signing key with no other authority;
-  never store an identity or encryption key this way.
-- To revoke: delete the key at <https://github.com/settings/keys>, remove
-  the environment variable, and re-sign history with a replacement key.
+- Keep the private key file out of the repository and out of chat or
+  issue text; it only ever belongs in your local GPG keyring.
+- To revoke: delete the key at <https://github.com/settings/keys> and
+  re-sign future commits with a replacement key.
