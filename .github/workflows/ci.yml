@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      media:
+        description: Record the README hero and the link-preview card
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      # Link previews need an absolute image URL that exists in the build
+      - name: Share image is absolute and shipped
+        run: |
+          grep -q 'og:image" content="https://' dist/index.html
+          test -s dist/social.jpg
+
+  # Manual: Actions → CI → Run workflow. Downloads as the "media" artifact;
+  # copy its files over the ones in the repository and commit them.
+  media:
+    if: github.event_name == 'workflow_dispatch' && inputs.media
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-inter
+      - run: npx playwright install --with-deps chromium
+      - run: npm run media
+      - uses: actions/upload-artifact@v4
+        with:
+          name: media
+          path: |
+            docs/media/hero.webp
+            docs/media/social-preview.png
+            sources/public/social.jpg

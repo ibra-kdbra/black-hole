@@ -23,13 +23,15 @@
   "scripts": {
     "dev": "vite serve --host",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "media": "node tools/record-media.mjs"
   },
   "dependencies": {
     "three": "^0.185.1"
   },
   "devDependencies": {
     "vite": "^8.2.2",
-    "vite-plugin-glsl": "^1.6.1"
+    "vite-plugin-glsl": "^1.6.1",
+    "playwright": "1.63.0"
   }
 }

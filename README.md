@@ -71,6 +71,8 @@ npm run build    # production build in dist/
 npm run preview  # serve the production build
 ```
 
+To regenerate the animated hero above and the link-preview card after a visual change, run `npm run media` (needs ffmpeg, and Chromium via `npx playwright install chromium`), or run the **CI** workflow by hand in the Actions tab and download its `media` artifact.
+
 ## Controls
 
 | Input | Action |
