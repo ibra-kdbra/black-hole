@@ -15,7 +15,7 @@
     "accretion-disc",
     "visualization"
   ],
-  "license": "UNLICENSED",
+  "license": "MIT",
   "type": "module",
   "engines": {
     "node": ">=20.19"

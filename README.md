@@ -9,6 +9,7 @@ Accretion disc, photon ring, Doppler beaming, gravitational lensing, relativisti
 ### [▶ Launch the live demo](https://blackgravity-hole.netlify.app)
 
 [![Live demo](https://img.shields.io/badge/live%20demo-online-ffb35c?logo=netlify&logoColor=white)](https://blackgravity-hole.netlify.app)
+[![License: MIT](https://img.shields.io/badge/license-MIT-2ea043)](./LICENSE)
 [![Stars](https://img.shields.io/github/stars/ibra-kdbra/black-hole?style=flat&logo=github&color=cc00ff)](https://github.com/ibra-kdbra/black-hole/stargazers)
 ![Three.js](https://img.shields.io/badge/three.js-0.185-black?logo=three.js&logoColor=white)
 ![Vite](https://img.shields.io/badge/vite-8-646CFF?logo=vite&logoColor=white)
@@ -49,6 +50,7 @@ Accretion disc, photon ring, Doppler beaming, gravitational lensing, relativisti
 - [Performance](#performance)
 - [References](#references)
 - [Contributing](#contributing)
+- [License](#license)
 - [Author](#author)
 
 ## Overview
@@ -214,6 +216,10 @@ The render loop allocates no objects, shader programs are compiled up front whil
 Issues and pull requests are welcome: new palettes, physics improvements, performance on low-end phones, translations of the tour. Please open an issue first for larger changes.
 
 If this project helped you see how a black hole works, a ⭐ helps other people find it.
+
+## License
+
+[MIT](./LICENSE) © ibra-kdbra
 
 ## Author
 
