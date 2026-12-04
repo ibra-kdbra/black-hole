@@ -1,18 +1,44 @@
+<div align="center">
+
 # Black Hole
 
-A real-time, physically grounded black hole visualization for the browser, built with three.js and custom GLSL shaders.
+**A real-time Kerr black hole in your browser, built on real general relativity.**
 
+Accretion disc, photon ring, Doppler beaming, gravitational lensing, relativistic jets and a star being torn apart, all in three.js and GLSL.
+
+### [▶ Launch the live demo](https://blackgravity-hole.netlify.app)
+
+[![Live demo](https://img.shields.io/badge/live%20demo-online-ffb35c?logo=netlify&logoColor=white)](https://blackgravity-hole.netlify.app)
+[![Stars](https://img.shields.io/github/stars/ibra-kdbra/black-hole?style=flat&logo=github&color=cc00ff)](https://github.com/ibra-kdbra/black-hole/stargazers)
 ![Three.js](https://img.shields.io/badge/three.js-0.185-black?logo=three.js&logoColor=white)
 ![Vite](https://img.shields.io/badge/vite-8-646CFF?logo=vite&logoColor=white)
 ![GLSL](https://img.shields.io/badge/shaders-GLSL-ff5600)
 ![Procedural](https://img.shields.io/badge/textures-100%25%20procedural-cc00ff)
 
-<img src="./docs/screenshots/overview.jpg" alt="Overview of the black hole with accretion disc, photon ring and polar jets" width="100%" />
+<a href="https://blackgravity-hole.netlify.app"><img src="./docs/media/hero.webp" alt="A star falls into the black hole, is torn apart at the tidal radius and lights up the accretion disc" width="100%" /></a>
 
-Every texture is generated procedurally in GLSL, and every scale in the scene derives from a single Schwarzschild radius, so the shadow, the photon ring, the disc truncation and the plasma velocities always stay in correct physical proportion to one another.
+<sub>Recorded straight from the app: press <kbd>T</kbd> to feed it a star.</sub>
+
+</div>
+
+## Why it is different
+
+- **Physics, not just looks.** Every scale comes from one Schwarzschild radius, so the shadow, photon ring, disc edge and plasma speeds stay in correct proportion. Spin it up and the shadow turns D-shaped, as the Kerr metric predicts.
+- **Two renderers.** A real-time mode that runs on any GPU, and a geodesic photo mode that traces a true light path for every pixel.
+- **It teaches as you look.** A guided tour, a hover inspector with live physics, and a science panel listing every equation with its source paper.
+- **No downloads.** Every texture is generated in GLSL, the whole app is about 160 kB gzipped, and quality adapts to the frame rate of the device.
+
+## Try this first
+
+1. Press <kbd>T</kbd>: a star falls in, is spaghettified at the tidal radius and feeds a flare.
+2. Push the **Spin a** slider to 0.9 and press <kbd>P</kbd>: geodesic photo mode shows the lensed far side of the disc arcing over the shadow.
+3. Press <kbd>G</kbd> for the narrated tour, or hover anything for its live physics.
+4. Press <kbd>S</kbd> to save a supersampled screenshot, or use the <kbd>⧉</kbd> button to copy a link to your exact view, with the camera and every setting.
 
 ## Table of contents
 
+- [Why it is different](#why-it-is-different)
+- [Try this first](#try-this-first)
 - [Overview](#overview)
 - [Getting started](#getting-started)
 - [Controls](#controls)
@@ -22,6 +48,7 @@ Every texture is generated procedurally in GLSL, and every scale in the scene de
 - [Architecture](#architecture)
 - [Performance](#performance)
 - [References](#references)
+- [Contributing](#contributing)
 - [Author](#author)
 
 ## Overview
@@ -179,6 +206,12 @@ The render loop allocates no objects, shader programs are compiled up front whil
 5. O. James, E. von Tunzelmann, P. Franklin, K. S. Thorne (2015). Gravitational lensing by spinning black holes in astrophysics, and in the movie Interstellar. *CQG* 32.
 6. GRAVITY Collaboration (2018). Detection of orbital motions near the last stable circular orbit of the massive black hole Sgr A*. *A&A* 618.
 7. Event Horizon Telescope Collaboration (2019). First M87 Event Horizon Telescope results. *ApJL* 875.
+
+## Contributing
+
+Issues and pull requests are welcome: new palettes, physics improvements, performance on low-end phones, translations of the tour. Please open an issue first for larger changes.
+
+If this project helped you see how a black hole works, a ⭐ helps other people find it.
 
 ## Author
 
